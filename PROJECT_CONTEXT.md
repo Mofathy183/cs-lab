@@ -71,38 +71,39 @@ Python uses snake_case. TypeScript uses kebab-case (`hash-maps`).
 ### Decided folder change (colocated tests)
 
 The owner decided to keep tests next to solutions instead of in separate `tests` trees.
+
 - Python: `python/src/lab/<topic>/<problem>.py` with `test_<problem>.py` in the same folder.
 - TypeScript: `typescript/src/<topic>/<problem>.ts` with `<problem>.test.ts` in the same folder.
 - If a problem needs several test files, they go in a `tests/` subfolder of the topic folder,
   named after the problem. No top-level `python/tests` or `typescript/tests`.
 - Required follow-up edits, STATUS UNKNOWN (verify each):
-  1. `pyproject.toml`: `testpaths = ["src"]`; ruff per-file ignores for `**/test_*.py` and
-     `**/tests/**`.
-  2. `AGENTS.md` Layout section and Hard rules updated (protected folders are now
-     `python/src`, `typescript/src`, `progress/`, `notes/`).
-  3. `learn.md` Step 3b paths updated.
-  4. Empty `python/tests` and `typescript/tests` removed.
-  5. Use absolute imports in tests, for example `from lab.arrays_strings.two_sum import two_sum`.
-  6. `bun test` auto-discovers `*.test.ts` (believed correct, confirm on first test).
+    1. `pyproject.toml`: `testpaths = ["src"]`; ruff per-file ignores for `**/test_*.py` and
+       `**/tests/**`.
+    2. `AGENTS.md` Layout section and Hard rules updated (protected folders are now
+       `python/src`, `typescript/src`, `progress/`, `notes/`).
+    3. `learn.md` Step 3b paths updated.
+    4. Empty `python/tests` and `typescript/tests` removed.
+    5. Use absolute imports in tests, for example `from lab.arrays_strings.two_sum import two_sum`.
+    6. `bun test` auto-discovers `*.test.ts` (believed correct, confirm on first test).
 
 ## 4. Installed resources
 
 Skills, project-local in `.agents/skills`, installed with the `skills` CLI (`npx skills add ...`).
 All 11 were confirmed by `npx skills list`.
 
-| Skill | Source | Role |
-|---|---|---|
-| socratic-tutor | janestreet/agent_skills | Structured topic sessions, placement diagnostic, 0-5 skill map, spaced review |
-| dsa-tutor | Far-200/think-before-code | One-hint-at-a-time problem solving |
-| complexity-coach | Far-200/think-before-code | Big-O derivation drills |
-| debug-coach | Far-200/think-before-code | Bug isolation without fixing |
-| test-case-coach | Far-200/think-before-code | Test design (partition, boundaries) |
-| code-review-coach | Far-200/think-before-code | Guided review |
-| concept-coach | Far-200/think-before-code | Prediction and contrast |
-| pattern-transfer-coach | Far-200/think-before-code | Pattern abstraction and transfer |
-| python-testing-patterns | wshobson/agents | Reference only |
-| python-type-safety | wshobson/agents | Reference only |
-| typescript-advanced-types | wshobson/agents | Reference only |
+| Skill                     | Source                    | Role                                                                          |
+| ------------------------- | ------------------------- | ----------------------------------------------------------------------------- |
+| socratic-tutor            | janestreet/agent_skills   | Structured topic sessions, placement diagnostic, 0-5 skill map, spaced review |
+| dsa-tutor                 | Far-200/think-before-code | One-hint-at-a-time problem solving                                            |
+| complexity-coach          | Far-200/think-before-code | Big-O derivation drills                                                       |
+| debug-coach               | Far-200/think-before-code | Bug isolation without fixing                                                  |
+| test-case-coach           | Far-200/think-before-code | Test design (partition, boundaries)                                           |
+| code-review-coach         | Far-200/think-before-code | Guided review                                                                 |
+| concept-coach             | Far-200/think-before-code | Prediction and contrast                                                       |
+| pattern-transfer-coach    | Far-200/think-before-code | Pattern abstraction and transfer                                              |
+| python-testing-patterns   | wshobson/agents           | Reference only                                                                |
+| python-type-safety        | wshobson/agents           | Reference only                                                                |
+| typescript-advanced-types | wshobson/agents           | Reference only                                                                |
 
 Agent: `socratic` from `https://github.com/GGrassia/Socratic` (Apache-2.0, very small project,
 maintenance uncertain). Installed GLOBALLY (the installer only supports user-level) into
@@ -167,18 +168,21 @@ solutions against brute-force versions.
 ## 9. Roadmap project (current stage)
 
 ### Goal
+
 A dependency-aware roadmap in a new `roadmap/` folder: `README.md`, `DSA_ROADMAP.md`,
 `PROBLEM_ROADMAP.md` (index) with per-topic files under `roadmap/problems/`,
 `TESTING_ROADMAP.md`, `CS_ROADMAP.md`, `RESOURCES.md`, plus a read-only `/roadmap` command and
 changes to `/learn`, `/done`, `AGENTS.md`.
 
 ### Process
+
 Two stages. Stage A (research and proposal, no file changes). Stage B (implementation) only after
 the owner sends `APPROVE STAGE B` with answers to the open decisions. The prompt for this task
 was reviewed and hardened (run with the Plan agent, deliver in parts, no installs, no config
 edits, source labels [S]/[O], verification statuses on problems).
 
 ### Stage A status
+
 OpenCode produced Parts 1 to 3 (Part 3 truncated at the 8192-token limit). It also wrote
 `roadmap_proposal_part3.md` and `roadmap_proposal_part4.md` into `G:\cs-lab`, violating the
 no-files rule, and did not wait for "continue". Part 4 (testing roadmap, CS roadmap, mastery,
@@ -186,6 +190,7 @@ no-files rule, and did not wait for "continue". Part 4 (testing roadmap, CS road
 prepared for the owner to send. Stage A is NOT complete and must be re-delivered.
 
 ### Verified research (by direct reading)
+
 - Teach Yourself CS (`https://teachyourselfcs.com/`): nine subjects; 100 to 200 hours each;
   firm prerequisites are architecture before OS or databases, and networking plus OS before
   distributed systems; math and algorithms are cyclic.
@@ -205,6 +210,7 @@ prepared for the owner to send. Stage A is NOT complete and must be re-delivered
   every LeetCode URL and difficulty, Skiena chapter numbers (the agent's chapter claims look wrong).
 
 ### Proposed design (agreed direction)
+
 - Stable IDs; prerequisites as a graph with hard `requires:` and soft `prefers:` lines in a
   fixed parseable format, plus an algorithm and worked examples for "next eligible topic".
 - Prerequisites may depend on level (start after Introduced, reach Competent only if the
@@ -225,6 +231,7 @@ prepared for the owner to send. Stage A is NOT complete and must be re-delivered
 - Estimates in sessions and hour ranges only. No dates or deadlines in roadmap files.
 
 ### Defects found in the agent's Stage A output (must be fixed before approval)
+
 1. Sorting (merge, quick) does not depend on recursion, which comes later.
 2. Two Sum is filed under arrays but needs hash maps. It belongs in `hash_maps`.
 3. DP wrongly hard-requires trees and graphs. Recursion should be the only hard prerequisite.
@@ -239,6 +246,7 @@ prepared for the owner to send. Stage A is NOT complete and must be re-delivered
 9. Mastery mapping is labelled [S] but is its own design.
 
 ### Open decisions (owner decides; assistant's suggestions in brackets)
+
 1. Greedy folder [`sorting_searching`; graph greedy such as Kruskal stays in `graphs`].
 2. Divide and conquer folder [`recursion_backtracking`].
 3. Union-Find [`graphs`].

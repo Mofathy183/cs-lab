@@ -1,305 +1,191 @@
 # CS-LAB
 
-**A personal Computer Science learning laboratory for building deep technical understanding through deliberate practice.**
+**A personal Computer Science learning lab for building deep technical understanding through deliberate practice.**
 
-CS-LAB is a structured environment for studying data structures and algorithms, problem-solving, software testing, and broader Computer Science foundations.
-
-The goal is not to complete as many exercises as possible. The goal is to understand concepts, solve unfamiliar problems independently, write meaningful tests, analyze trade-offs, and retain what has been learned.
+The goal is not to finish as many exercises as possible. The goal is to understand concepts, solve unfamiliar problems independently, write meaningful tests, analyze trade-offs, and retain what has been learned.
 
 > Understand the problem. Design the tests. Develop an approach. Implement it yourself. Analyze the complexity. Review and retain the lesson.
 
 ---
 
-## Learning goals
+## How this repo works
 
-CS-LAB is intended to develop knowledge and practical ability in these areas:
-
-### Data structures and algorithms
-
-- Algorithmic complexity and Big O.
-- Arrays, strings, and hash maps.
-- Linked lists, stacks, and queues.
-- Sorting and searching.
-- Recursion and backtracking.
-- Trees, heaps, and tries.
-- Graphs and graph algorithms.
-- Greedy algorithms and dynamic programming.
-- Advanced data structures and algorithms.
-
-### Problem-solving
-
-- Breaking unfamiliar problems into smaller parts.
-- Understanding constraints and identifying edge cases.
-- Recognizing and applying algorithmic patterns.
-- Developing a correct brute-force approach.
-- Improving solutions and evaluating trade-offs.
-- Explaining time and space complexity.
-- Transferring knowledge to unfamiliar problems.
-
-### Software testing
-
-- Test structure, assertions, and expected behavior.
-- Normal, edge, boundary, and invalid-input cases.
-- Test-first development.
-- Testing data structures, algorithms, and invariants.
-- Property-based testing.
-- Differential testing against brute-force implementations.
-- Regression testing and reproducible failures.
-
-### Broader Computer Science
-
-The longer-term curriculum includes discrete mathematics, computer architecture, operating systems, networking, database internals, concurrency, distributed systems, and system design. Their order will be determined by the dependency-aware roadmap.
+- **I write all solutions, tests and notes.** The AI is a tutor, coach and reviewer, never a solver.
+- **The roadmap decides what to study next.** Practice problems are chosen live during `/learn` (LeetCode / NeetCode or original) and logged in `progress/log.md`.
+- **Progress is evidence-based.** Hours and confidence do not count; explaining, implementing, testing and delayed recall do.
+- **Pace is flexible.** About 8 hours per week over 5 days. Estimates are never deadlines.
 
 ---
 
-## Learning principles
+## Stack
 
-1. **Understanding before implementation.** Clarify the problem and relevant concepts before writing code.
-2. **Independent thinking.** Attempt problems yourself before asking for hints.
-3. **Testing is part of problem-solving.** Identify useful test cases before implementing an approach.
-4. **Start with correctness.** Establish a simple working approach before optimizing.
-5. **Understand the trade-offs.** Explain why an approach works and its time and space costs.
-6. **Learn from failures.** Investigate failing inputs and incorrect assumptions instead of immediately replacing the code.
-7. **Review deliberately.** Revisit concepts and problems to strengthen long-term retention.
-8. **Progress through evidence.** Completing an exercise or spending a certain number of hours does not, by itself, demonstrate mastery.
+| Area                      | Python (primary) | TypeScript (selected transfer practice) |
+| ------------------------- | ---------------- | --------------------------------------- |
+| Package manager / runtime | uv, Python 3.14  | bun                                     |
+| Tests                     | pytest           | bun test                                |
+| Property-based tests      | Hypothesis       | fast-check                              |
+| Lint / format             | Ruff             | Biome                                   |
+| Type checking             | ty               | tsc                                     |
 
-The pace is flexible. Study estimates are planning guidance, not deadlines.
+`python/pyproject.toml` and `typescript/package.json` are the authority for exact settings.
 
----
+### Common commands
 
-## Languages and tools
+```bash
+# Python
+cd python
+uv sync
+uv run pytest
+uv run ruff check .
+uv run ruff format .
+uv run ty check
 
-Python is the primary language. TypeScript is used selectively for transfer practice; not every exercise needs to be implemented twice.
-
-| Area | Language or tool | Purpose |
-|---|---|---|
-| Primary practice | Python | Algorithm and data-structure implementation |
-| Secondary practice | TypeScript | Selected transfer and comparison exercises |
-| Python tests | pytest | Example-based and conventional tests |
-| Python generated tests | Hypothesis | Property-based and differential testing |
-| Python quality | Ruff, ty | Linting, formatting, and type checking |
-| TypeScript tests | Bun Test | TypeScript test runner |
-| TypeScript generated tests | fast-check | Property-based testing |
-| TypeScript quality | Biome | Formatting and linting |
-
-Use the project's existing configuration as the authority for exact commands and tool settings.
-
----
-
-## Testing workflow
-
-Testing is integrated into each problem rather than postponed until the end of the curriculum.
-
-A typical problem workflow is:
-
-1. Restate the expected behavior and constraints.
-2. Identify normal cases, edge cases, and boundary conditions.
-3. Write tests before implementation where practical.
-4. Develop a straightforward correct approach.
-5. Run the tests and investigate failures.
-6. Optimize only when there is a reason to do so.
-7. Where practical, compare the optimized implementation against a simple brute-force reference using Hypothesis or fast-check.
-8. Keep regression tests for bugs that have been found.
-9. Explain what the tests establish and what they do not establish.
-
-The testing roadmap will define a progressive sequence of testing skills and connect them to DSA topics and individual problems.
-
----
-
-## Curriculum and roadmap
-
-The planned roadmap is dependency-aware: it describes topic prerequisites, learning objectives, problem progressions, testing objectives, and possible next steps. It should help answer:
-
-- What topic is ready to study next?
-- What prerequisite is still missing?
-- What problem should be attempted next?
-- Which testing skill should be practised?
-- What should be reviewed before progressing?
-
-The planned roadmap area is:
-
-```text
-roadmap/
-├── README.md
-├── DSA_ROADMAP.md
-├── PROBLEM_ROADMAP.md
-├── problems/
-├── TESTING_ROADMAP.md
-├── CS_ROADMAP.md
-└── RESOURCES.md
+# TypeScript
+cd typescript
+bun install
+bun test
+bun run typecheck
+bun run lint
 ```
-
-This is the intended structure, not a claim that these files already exist. The roadmap project is still subject to the owner's explicit approval before implementation.
-
-The curriculum uses external resources as references rather than copying a single roadmap. Planned reference sources include:
-
-- [roadmap.sh — Data Structures and Algorithms](https://roadmap.sh/datastructures-and-algorithms)
-- [roadmap.sh — Computer Science](https://roadmap.sh/computer-science)
-- [roadmap.sh — System Design](https://roadmap.sh/system-design)
-- [MIT OpenCourseWare — Introduction to Algorithms](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/)
-- [Teach Yourself Computer Science](https://teachyourselfcs.com/)
-- [pytest documentation](https://docs.pytest.org/en/stable/)
-- [Hypothesis documentation](https://hypothesis.readthedocs.io/en/latest/)
-- [fast-check documentation](https://fast-check.dev/docs/introduction/)
-
-The detailed resource mapping and verification status belong in `roadmap/RESOURCES.md` once that file is approved and created.
-
----
-
-## Progress and review
-
-The progress system is intended to be the single source of truth for learning history and current status.
-
-| File | Responsibility |
-|---|---|
-| `progress/log.md` | Append-only history of completed learning sessions and problems |
-| `progress/review-queue.md` | Items scheduled for review or retry |
-| `progress/skill-map.md` | Current topic status and evidence of learning |
-| `notes/<topic>.md` | Concept notes written by the learner |
-
-The learning levels are:
-
-- **Introduced:** can explain the central idea and perform basic work with limited guidance.
-- **Competent:** can apply the concept to fresh problems, justify complexity, and test the implementation with little guidance.
-- **Mastered:** can independently solve unfamiliar or disguised problems, explain correctness and trade-offs, and transfer the concept to new contexts.
-
-Status must be supported by evidence, not only confidence or exercise counts. Reviews are expected to use spaced intervals (approximately 1, 7, 30, and 90 days), adjusted to actual progress.
-
----
-
-## AI-assisted learning
-
-OpenCode and the project's installed agents and skills support learning as a tutor, coach, and reviewer. The AI is not a replacement for the learner's reasoning or implementation work.
-
-The AI may:
-
-- Explain concepts, complexity, and trade-offs.
-- Ask guiding questions and provide progressive hints.
-- Help identify useful test cases.
-- Review code after the learner submits it.
-- Point out failing cases and help investigate bugs.
-- Recommend learning and review activities.
-- Review learner-written notes.
-
-### Hint progression
-
-Unless the learner explicitly requests the full solution, hints must be given one level at a time:
-
-1. Restate the problem.
-2. Ask a guiding question.
-3. Name a relevant pattern or data structure.
-4. Provide a pseudocode outline.
-
-Wait between levels. Ask what the learner tried first, and ask one question at a time. If code is incorrect, point to a failing case rather than supplying the fix.
-
-### Learning commands
-
-The project context describes these OpenCode commands:
-
-| Command | Intended purpose |
-|---|---|
-| `/learn` | Start a topic or problem-solving session |
-| `/done` | Review a session and prepare progress updates |
-| `/roadmap` | Read the roadmap, show progress, reviews, and recommended next steps |
-
-Check `.opencode/commands/` in the working repository to confirm which command files are currently present.
 
 ---
 
 ## Repository layout
 
-The project context describes this general layout:
-
 ```text
 CS-LAB/
-├── AGENTS.md
-├── PROJECT_CONTEXT.md
-├── .opencode/
-│   └── commands/
-├── .agents/
-│   └── skills/
-├── roadmap/                 # Planned; not yet established
-├── python/
-│   ├── pyproject.toml
-│   └── src/
-│       └── lab/
-│           └── <topic>/
-│               ├── <problem>.py
-│               └── test_<problem>.py
-├── typescript/
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── src/
-│       └── <topic>/
-│           ├── <problem>.ts
-│           └── <problem>.test.ts
-├── progress/
-│   ├── log.md
-│   ├── review-queue.md
-│   └── skill-map.md
-└── notes/
-    └── README.md
+├── AGENTS.md                 # rules the AI tutor must follow (authoritative)
+├── PROJECT_CONTEXT.md        # project handoff and decisions
+├── .opencode/commands/       # /learn and /done
+├── .agents/skills/           # tutor and coach skills (reinstall via skills-lock.json)
+├── roadmap/                  # what to learn and in what order (read-only for the AI)
+├── python/src/lab/<topic>/   # solutions + tests together
+├── typescript/src/<topic>/   # solutions + tests together
+├── progress/                 # log.md, review-queue.md, skill-map.md
+└── notes/                    # my own concept notes, one file per topic
 ```
 
-Tests are colocated with their corresponding solutions. If a problem needs multiple test files, place them in a `tests/` subfolder within that topic folder, named for the problem. There are no top-level `python/tests` or `typescript/tests` directories under the recorded project decision.
+### Solutions and tests live together
+
+```text
+python/src/lab/<topic_snake>/<problem_snake>.py
+python/src/lab/<topic_snake>/test_<problem_snake>.py
+python/src/lab/<topic_snake>/tests/test_<problem_snake>_properties.py   # if more than one test file
+
+typescript/src/<topic-kebab>/<problem-kebab>.ts
+typescript/src/<topic-kebab>/<problem-kebab>.test.ts
+typescript/src/<topic-kebab>/tests/<problem-kebab>.properties.test.ts   # if more than one test file
+```
+
+There are no top-level `python/tests` or `typescript/tests` folders.
 
 ### Fixed topic folders
 
-Use the existing topic folders. Do not rename them or invent a new topic folder without asking the owner.
+Do not rename these or add new ones without a decision. Python uses `snake_case`, TypeScript uses `kebab-case` (`hash-maps`).
 
-Python uses `snake_case`; TypeScript uses `kebab-case`.
-
-- `big_o`
-- `arrays_strings`
-- `hash_maps`
-- `linked_lists`
-- `stacks_queues`
-- `sorting_searching`
-- `recursion_backtracking`
-- `trees`
-- `heaps`
-- `graphs`
-- `tries`
-- `dynamic_programming`
+`big_o`, `arrays_strings`, `hash_maps`, `linked_lists`, `stacks_queues`, `sorting_searching`, `recursion_backtracking`, `trees`, `heaps`, `graphs`, `tries`, `dynamic_programming`
 
 ---
 
-## Project rules
+## Roadmap
 
-The repository's `AGENTS.md` is the authoritative source for operational rules. Key requirements include:
+The `roadmap/` folder is dependency-aware: every topic lists what it requires and prefers.
 
-- The learner writes all solution code and tests.
-- The learner writes personal concept notes in their own words.
-- AI must not create or edit files in `python/src`, `typescript/src`, `progress/`, or `notes/`.
-- AI must not provide full solutions unless the learner says: **"show me the solution"**.
-- AI must follow the progressive hint system.
-- AI may read repository files, explain concepts, and review code after it has been submitted.
-- At the start of a learning session, the tutor should read the review queue and skill map and suggest due reviews before new material.
+| File                         | Contents                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| `roadmap/DSA_ROADMAP.md`     | 18 DSA topics (DSA-01 to DSA-19, DSA-14 retired) with folders, prerequisites and learning outcomes |
+| `roadmap/TESTING_ROADMAP.md` | 12 testing stages (TEST-01 to TEST-12)                                                             |
+| `roadmap/CS_ROADMAP.md`      | Broader CS subjects (CS-01 to CS-11; CS-03 is the DSA roadmap)                                     |
+| `roadmap/RESOURCES.md`       | Books, courses and links, each with a verification status                                          |
+| `roadmap/README.md`          | Mastery levels, evidence per level, spaced review rules                                            |
+| `roadmap/next_eligible.py`   | Computes what to study next from my progress state                                                 |
 
-When in doubt, follow `AGENTS.md` and ask the owner rather than silently changing a project rule.
+```bash
+python roadmap/next_eligible.py             # continuing / new / blocked topics (needs a STATE block)
+python roadmap/next_eligible.py --selftest  # worked examples
+python roadmap/next_eligible.py --check     # GRAPH blocks vs topic sections
+python roadmap/next_eligible.py --lint      # roadmap rules
+```
 
----
-
-## Study schedule
-
-The current study target is approximately **8 hours per week across 5 days**, at a flexible pace.
-
-A suggested allocation is:
-
-| Activity | Weekly time |
-|---|---:|
-| Concept learning | 3 hours |
-| Independent problem-solving | 2 hours |
-| Implementation and testing | 2 hours |
-| Review and reflection | 1 hour |
-| **Total** | **8 hours** |
-
-This is a guide, not a fixed timetable. Spend more time when a concept needs it, and do not advance simply because a planned number of hours has passed.
+Resources marked **UNVERIFIED** in the roadmap have not been read yet.
 
 ---
 
-## Long-term outcome
+## Learning workflow
 
-CS-LAB should help develop the ability to understand complex technical concepts, solve unfamiliar problems independently, design meaningful tests, reason about efficiency and correctness, and make sound engineering decisions.
+Each problem follows the same loop:
 
-**The measure of progress is what the learner can explain, implement, test, and apply independently—not how quickly a checklist is completed.**
+1. Restate the problem, constraints and expected behavior.
+2. List normal, edge and boundary cases.
+3. Write failing tests first where practical.
+4. Build a simple correct approach (brute force).
+5. Optimize only when there is a reason.
+6. Compare the optimized version with brute force using Hypothesis or fast-check.
+7. State time and space complexity.
+8. Log it, commit, and start a fresh session.
+
+---
+
+## AI-assisted sessions (OpenCode)
+
+| Command                                             | Purpose                                                                                                                                             |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/learn [DSA-xx, TEST-xx, CS-xx, topic or problem]` | Start a session. A roadmap ID is treated as a topic: the tutor reads its learning outcomes, runs a placement diagnostic, and teaches with questions |
+| `/done [notes]`                                     | Wrap up. Produces a paste-ready log entry, review-queue rows, an updated STATE block, and one recommended next step                                 |
+
+The AI may explain concepts, ask guiding questions, give hints one level at a time, review code **after** I submit it, and point to a failing input instead of the fix.
+
+The AI must not create or edit files in `python/src`, `typescript/src`, `progress/`, `notes/` or `roadmap/`, and must not give a full solution unless I say **"show me the solution"**.
+
+Hint levels, one at a time, waiting between them:
+
+1. Restate the problem.
+2. Ask a guiding question.
+3. Name the pattern or data structure.
+4. Give a pseudocode outline.
+
+`AGENTS.md` is the authoritative source for these rules.
+
+---
+
+## Progress and review
+
+| File                       | Responsibility                                                       |
+| -------------------------- | -------------------------------------------------------------------- |
+| `progress/log.md`          | Append-only history, one entry per problem                           |
+| `progress/review-queue.md` | Items to redo, plus the 7-day delayed recall of every finished topic |
+| `progress/skill-map.md`    | Tutor saved state and the Roadmap STATE block                        |
+| `notes/<topic>.md`         | Concept notes, written by me in my own words                         |
+
+The AI outputs text and I paste it myself.
+
+The STATE block in `progress/skill-map.md` is what `next_eligible.py` reads:
+
+```text
+<!-- STATE:BEGIN -->
+DSA-01: Introduced
+<!-- STATE:END -->
+```
+
+One line per started item, no empty lines, no line means not started.
+
+### Levels
+
+- **Introduced:** can explain the central idea and do basic work with limited guidance.
+- **Competent:** applies it to fresh problems, justifies complexity, and tests it with little guidance.
+- **Mastered:** solves unfamiliar or disguised problems, explains correctness and trade-offs, and transfers the idea to new contexts.
+
+A failed review lowers a topic one level (never below Introduced) and repeats after 3 days.
+
+---
+
+## Setup notes
+
+- Python tooling lives in `python/` (uv). TypeScript tooling lives in `typescript/` (bun).
+- `.agents/` is git-ignored. Reinstall the skills from the sources recorded in `skills-lock.json`.
+- `.opencode/commands/` is tracked, so `/learn` and `/done` are versioned with the repo.
+- Use a single fixed model for a tutoring session. Routers that switch models between turns lose the thread.
+
+---
+
+**The measure of progress is what I can explain, implement, test and apply independently, not how quickly a checklist is completed.**

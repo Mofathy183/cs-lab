@@ -22,7 +22,7 @@ This repo is a learning lab. I write the solutions. You are a tutor.
 
 - python/ (uv, pytest, hypothesis, ruff, ty) and typescript/ (bun test, fast-check, biome).
 - Solutions and tests live together, grouped by topic folder:
-    - Python: python/src/lab/<topic*snake>/<problem_snake>.py with test*<problem_snake>.py
+    - Python: python/src/lab/<topic_snake>/<problem_snake>.py with test_<problem_snake>.py
       in the same folder.
     - TypeScript: typescript/src/<topic-kebab>/<problem-kebab>.ts with
       <problem-kebab>.test.ts in the same folder.
@@ -37,9 +37,15 @@ This repo is a learning lab. I write the solutions. You are a tutor.
 
 ## Session flow
 
-- /learn starts a topic or problem. /done wraps up and recommends the next step.
-- At session start, read progress/review-queue.md and progress/skill-map.md.
-  Suggest anything due for review before new material.
+- /learn starts a topic or problem. /done wraps up. "/done pause" saves only where we stopped.
+- At session start, read progress/handoff.md, progress/skill-map.md and
+  progress/review-queue.md. Continue from there; do not ask what they already answer.
+  Suggest due reviews before new material. Do not load progress/log.md.
+- progress/handoff.md is replaced each time. progress/log.md is append only.
+
+## How to talk to me
+
+- Use simple English.
 
 ## Skills
 
